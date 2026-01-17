@@ -1,0 +1,129 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": [],
+      "authorship_tag": "ABX9TyNGlj4IBYRdNe/RetxHW4D1",
+      "include_colab_link": true
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "view-in-github",
+        "colab_type": "text"
+      },
+      "source": [
+        "<a href=\"https://colab.research.google.com/github/PedroH-Vargas/Projeto-ETL-com-Python---Santander-Dev-Week/blob/main/Santander%20Dev%20Week%202023\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 5,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "TwZ8Bd9w27Pm",
+        "outputId": "331ef826-cf9f-4527-f9d1-7dc8b5f376b6"
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Arquivo 'usuarios.csv' criado com sucesso!\n"
+          ]
+        }
+      ],
+      "source": [
+        "import pandas as pd\n",
+        "\n",
+        "# Criando dados fictícios para simular a extração\n",
+        "data = {\n",
+        "    'UserID': [1, 2, 3],\n",
+        "    'Nome': ['Ana Silva', 'Bruno Costa', 'Carla Souza'],\n",
+        "    'Limite': [5000, 2000, 10000],\n",
+        "    'Interesse': ['Investimentos', 'Cartão de Crédito', 'Empréstimo']\n",
+        "}\n",
+        "\n",
+        "df_inicial = pd.DataFrame(data)\n",
+        "df_inicial.to_csv('usuarios.csv', index=False)\n",
+        "print(\"Arquivo 'usuarios.csv' criado com sucesso!\")"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "import pandas as pd\n",
+        "import random\n",
+        "\n",
+        "# === ETAPA 1: EXTRAÇÃO (Extract) ===\n",
+        "# Lendo os dados do CSV que criamos\n",
+        "df = pd.read_csv('usuarios.csv')\n",
+        "print(\"Dados Extraídos:\")\n",
+        "print(df)\n",
+        "\n",
+        "# === ETAPA 2: TRANSFORMAÇÃO (Transform) ===\n",
+        "# Simulando a integração com uma IA para gerar mensagens personalizadas\n",
+        "def gerar_mensagem_ia(nome, interesse):\n",
+        "    mensagens_base = [\n",
+        "        f\"Olá {nome}, vi que você gosta de {interesse}. Já conferiu nossas taxas hoje?\",\n",
+        "        f\"Ei {nome}! Temos uma oferta exclusiva de {interesse} esperando por você.\",\n",
+        "        f\"Fala {nome}, sabia que diversificar em {interesse} pode aumentar seu patrimônio?\",\n",
+        "        f\"{nome}, preparamos um guia rápido sobre {interesse} especialmente para você.\"\n",
+        "    ]\n",
+        "    return random.choice(mensagens_base)\n",
+        "\n",
+        "# Aplicando a \"IA\" para criar a coluna de mensagens\n",
+        "print(\"\\nTransformando dados (Gerando mensagens com IA)...\")\n",
+        "df['Mensagem'] = df.apply(lambda row: gerar_mensagem_ia(row['Nome'], row['Interesse']), axis=1)\n",
+        "\n",
+        "# === ETAPA 3: CARREGAMENTO (Load) ===\n",
+        "# Salvando os dados transformados em um novo arquivo\n",
+        "df.to_csv('santander_dev_week_final.csv', index=False)\n",
+        "\n",
+        "print(\"\\nDados Carregados com sucesso no arquivo 'santander_dev_week_final.csv'!\")\n",
+        "print(df[['Nome', 'Mensagem']])"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "BfxuE1uD3a-g",
+        "outputId": "603507bc-29c7-4632-9d58-1dec962535a9"
+      },
+      "execution_count": 6,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Dados Extraídos:\n",
+            "   UserID         Nome  Limite          Interesse\n",
+            "0       1    Ana Silva    5000      Investimentos\n",
+            "1       2  Bruno Costa    2000  Cartão de Crédito\n",
+            "2       3  Carla Souza   10000         Empréstimo\n",
+            "\n",
+            "Transformando dados (Gerando mensagens com IA)...\n",
+            "\n",
+            "Dados Carregados com sucesso no arquivo 'santander_dev_week_final.csv'!\n",
+            "          Nome                                           Mensagem\n",
+            "0    Ana Silva  Ana Silva, preparamos um guia rápido sobre Inv...\n",
+            "1  Bruno Costa  Fala Bruno Costa, sabia que diversificar em Ca...\n",
+            "2  Carla Souza  Ei Carla Souza! Temos uma oferta exclusiva de ...\n"
+          ]
+        }
+      ]
+    }
+  ]
+}
